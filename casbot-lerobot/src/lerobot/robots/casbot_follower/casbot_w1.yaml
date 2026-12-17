@@ -1,0 +1,166 @@
+# Casbot W1 Configuration
+# This is the default configuration for Casbot W1 robot with full capabilities
+#
+# Usage:
+#   config = CasbotFollowerConfig.from_yaml_file("casbot_w1.yaml")
+
+id: casbot_w1
+
+# State motor names (observation.state in dataset)
+# Keep consistent with meta/info.json
+state_motors:
+  - left_joint1
+  - left_joint2
+  - left_joint3
+  - left_joint4
+  - left_joint5
+  - left_joint6
+  - left_joint7
+  - right_joint1
+  - right_joint2
+  - right_joint3
+  - right_joint4
+  - right_joint5
+  - right_joint6
+  - right_joint7
+  - left_gripper
+  - right_gripper
+  - waist_updown_joint
+  - waist_pitch_joint
+  - head_pitch_joint
+  - head_yaw_joint
+
+# Action motor names (action in dataset)
+# Keep consistent with meta/info.json
+action_motors:
+  - left_joint1
+  - left_joint2
+  - left_joint3
+  - left_joint4
+  - left_joint5
+  - left_joint6
+  - left_joint7
+  - left_gripper
+  - right_joint1
+  - right_joint2
+  - right_joint3
+  - right_joint4
+  - right_joint5
+  - right_joint6
+  - right_joint7
+  - right_gripper
+  - head_yaw_joint
+  - head_pitch_joint
+  - waist_pitch_joint
+  - waist_updown_joint
+
+# # Keys to exclude from action commands
+# exclude_action_keys:
+#   - angular
+#   - angular_scale
+#   - linear
+#   - linear_scale
+#   - linear_y
+#   - head_pitch_joint
+#   - head_yaw_joint
+#   - waist_pitch_joint
+#   - waist_updown_joint
+
+# Camera configurations
+# Keep consistent with observation.images in meta/info.json
+cameras:
+  casbot_camera_chest_color:
+    fps: 30
+    width: 640
+    height: 360
+    topic: /camera_chest/color/image_raw_mini/compressed
+  
+  casbot_camera_stereo_color:
+    fps: 30
+    width: 640
+    height: 360
+    topic: /camera_stereo/image_raw_mini/compressed
+  
+  casbot_camera_right_hand_color:
+    fps: 30
+    width: 640
+    height: 360
+    topic: /camera_armright/color/image_raw_mini/compressed
+
+  # # Optional cameras (uncomment to enable)
+  # casbot_camera_left_hand_color:
+  #   fps: 30
+  #   width: 640
+  #   height: 360
+  #   topic: /camera_armleft/color/image_raw_mini/compressed
+
+  # casbot_camera_head_color:
+  #   fps: 30
+  #   width: 640
+  #   height: 360
+  #   topic: /camera_head/color/image_raw_mini/compressed
+
+# Retry configuration
+max_retries: 10
+retry_delay: 0.01
+
+# ROS2 Module configuration
+module_name: casbot_w1
+state_topic: /motion_unified/get/joint_state
+command_topic: /motion_unified/control/Movej_transparent
+# ROS2 message types (dynamic loading)
+state_msg_module: sensor_msgs.msg
+state_msg_name: JointState
+command_msg_module: sensor_msgs.msg
+command_msg_name: JointState
+# Command builder (optional, converts dict to ros message)
+# Format: "module.path:function_name"
+command_builder: lerobot.robots.casbot_follower.builders:build_joint_state_command
+# State interpolator (optional, custom interpolation for state messages)
+# If not provided and state is not JointState, will degrade to nearest frame
+# Format: "module.path:function_name" - signature: (msg0, msg1, t0, t1, t) -> interpolated_msg
+state_interpolator: lerobot.robots.casbot_follower.builders:interpolate_joint_state_custom
+
+# Reset/init pose execution function for this follower module.
+# Signature: (operator, module_name, init_joint_positions, init_config) -> bool
+init_function: lerobot.robots.casbot_follower.init_functions:service_init_pose
+
+# Opaque init configuration interpreted by the selected init_function.
+init_config:
+  service_name: /motion_unified/control
+  service_type_module: crb_ros_msg.srv
+  service_type_name: MotionUnifiedControl
+  service_availability_timeout: 10.0
+  service_response_timeout: 30.0
+  service_request_builder: lerobot.robots.casbot_follower.builders:build_motion_unified_request
+  service_response_ok: lerobot.robots.casbot_follower.builders:check_motion_unified_response
+
+# Initial robot pose (order matches state_motors)
+init_state:
+  # Left arm (7 joints + gripper)
+  - -0.6731    # left_joint1
+  - -1.08959   # left_joint2
+  - 2.2147     # left_joint3
+  - 0.04019    # left_joint4
+  - -0.1016    # left_joint5
+  - 1.36061    # left_joint6
+  - -0.189     # left_joint7
+  # Right arm (7 joints + gripper)
+  - 0.17877    # right_joint1
+  - 1.05736    # right_joint2
+  - -2.19442   # right_joint3
+  - -1.10312   # right_joint4
+  - 0.79032    # right_joint5
+  - -0.63586   # right_joint6
+  - -0.06533   # right_joint7
+  # Grippers
+  - 0.0        # left_gripper
+  - 0.00095    # right_gripper
+  # Waist and head
+  - 0.424      # waist_updown_joint
+  - 0.1        # waist_pitch_joint
+  - 0.33017    # head_pitch_joint
+  - -0.00019   # head_yaw_joint
+
+# Reset timing
+reset_settle_time: 10.0

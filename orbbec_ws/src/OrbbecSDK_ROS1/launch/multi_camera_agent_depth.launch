@@ -1,0 +1,29 @@
+<launch>
+    <!-- ALOHA Agent mode: wrist cameras stay RGB-only; fixed front camera adds
+         hardware-aligned depth. This limits USB2 bandwidth to one depth stream. -->
+    <arg name="camera_name" default="camera"/>
+    <arg name="device_num" default="3"/>
+
+    <include file="$(find orbbec_camera)/launch/dabai.launch">
+        <arg name="camera_name" value="$(arg camera_name)_r"/>
+        <arg name="serial_number" value="AU1SB33024A"/>
+        <arg name="device_num" value="$(arg device_num)"/>
+        <arg name="enable_point_cloud" value="false"/>
+    </include>
+
+    <include file="$(find orbbec_camera)/launch/dabai.launch">
+        <arg name="camera_name" value="$(arg camera_name)_l"/>
+        <arg name="serial_number" value="AU1SB3300DK"/>
+        <arg name="device_num" value="$(arg device_num)"/>
+        <arg name="enable_point_cloud" value="false"/>
+    </include>
+
+    <include file="$(find orbbec_camera)/launch/dabai.launch">
+        <arg name="camera_name" value="$(arg camera_name)_f"/>
+        <arg name="serial_number" value="AU1SB3300PF"/>
+        <arg name="device_num" value="$(arg device_num)"/>
+        <arg name="enable_depth" value="true"/>
+        <arg name="depth_registration" value="true"/>
+        <arg name="enable_point_cloud" value="false"/>
+    </include>
+</launch>

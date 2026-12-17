@@ -1,0 +1,119 @@
+id: casbot_02
+action_motors:
+- head_pitch_joint
+- head_yaw_joint
+- left_elbow_pitch_joint
+- left_index_proximal_joint
+- left_middle_proximal_joint
+- left_pinky_proximal_joint
+- left_ring_proximal_joint
+- left_shoulder_pitch_joint
+- left_shoulder_roll_joint
+- left_shoulder_yaw_joint
+- left_thumb_metacarpal_joint
+- left_thumb_proximal_joint
+- left_wrist_pitch_joint
+- left_wrist_roll_joint
+- left_wrist_yaw_joint
+- right_elbow_pitch_joint
+- right_index_proximal_joint
+- right_middle_proximal_joint
+- right_pinky_proximal_joint
+- right_ring_proximal_joint
+- right_shoulder_pitch_joint
+- right_shoulder_roll_joint
+- right_shoulder_yaw_joint
+- right_thumb_metacarpal_joint
+- right_thumb_proximal_joint
+- right_wrist_pitch_joint
+- right_wrist_roll_joint
+- right_wrist_yaw_joint
+cameras:
+  casbot_camera_chest_color:
+    fps: 30
+    height: 360
+    topic: /camera_chest/color/image_raw_mini/compressed
+    width: 640
+  casbot_camera_stereo_color:
+    fps: 30
+    height: 360
+    topic: /camera_stereo/image_raw_mini/compressed
+    width: 640
+command_builder: lerobot.robots.casbot_follower.builders:build_joint_state_command_casbot02
+command_msg_module: crb_ros_msg.msg
+command_msg_name: UpperJointData
+command_topic: /upper_body_debug/joint_cmd
+state_interpolator: lerobot.robots.casbot_follower.builders:interpolate_joint_state_custom
+init_function: lerobot.robots.casbot_follower.init_functions:topic_init_pose
+init_config:
+  service_availability_timeout: 10.0
+  service_response_timeout: 30.0
+
+
+init_state:
+- 0.027274999999999997
+- -0.366788
+- -1.337262
+- 0.0
+- 1.408480706359424
+- 1.408480706359424
+- 1.408480706359424
+- -0.204279
+- 0.35419999999999996
+- -0.137521
+- 1.2775810124598492
+- 0.0
+- 0.012397
+- -0.24395299999999998
+- 0.9851599999999999
+- -1.210612
+- 0.0
+- 1.4102260356114182
+- 1.408480706359424
+- 1.408480706359424
+- -0.318722
+- -0.272945
+- 0.353055
+- 1.2775810124598492
+- 0.0
+- -0.15049099999999999
+- 0.257305
+- -1.003852
+max_retries: 10
+module_name: casbot_02
+reset_settle_time: 10.0
+retry_delay: 0.01
+
+state_motors:
+- head_pitch
+- head_yaw
+- left_elbow_pitch
+- left_index_proximal
+- left_middle_proximal
+- left_pinky_proximal
+- left_ring_proximal
+- left_shoulder_pitch
+- left_shoulder_roll
+- left_shoulder_yaw
+- left_thumb_metacarpal
+- left_thumb_proximal
+- left_wrist_pitch
+- left_wrist_roll
+- left_wrist_yaw
+- right_elbow_pitch
+- right_index_proximal
+- right_middle_proximal
+- right_pinky_proximal
+- right_ring_proximal
+- right_shoulder_pitch
+- right_shoulder_roll
+- right_shoulder_yaw
+- right_thumb_metacarpal
+- right_thumb_proximal
+- right_wrist_pitch
+- right_wrist_roll
+- right_wrist_yaw
+state_msg_module: sensor_msgs.msg
+state_msg_name: JointState
+state_topic: /joint_states
+
